@@ -44,18 +44,8 @@ source_app="$root/flutter/build/macos/Build/Products/Release/RustDesk.app"
 
 rm -rf "$output"
 mkdir -p "$output"
-app="$output/RustDeskTiny.app"
+app="$output/RustDesk.app"
 cp -a "$source_app" "$app"
-mv "$app/Contents/MacOS/RustDesk" "$app/Contents/MacOS/RustDeskTiny"
-
-info_plist="$app/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleExecutable RustDeskTiny' "$info_plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier top.p2premote.rustdesktiny' "$info_plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleName RustDeskTiny' "$info_plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName RustDeskTiny' "$info_plist" 2>/dev/null || \
-  /usr/libexec/PlistBuddy -c 'Add :CFBundleDisplayName string RustDeskTiny' "$info_plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLName top.p2premote.rustdesktiny' "$info_plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 rustdesktiny' "$info_plist"
 
 cp LICENCE "$output/"
 printf 'RustDeskTiny app: %s\n' "$app"

@@ -1,3 +1,5 @@
+> **说明**：本软件（RustDeskTiny）是 [RustDesk](https://github.com/rustdesk/rustdesk) 的本地化（纯 IP 直连）版本。为便于长期同步上游维护，本版本的安装包名称、安装路径、系统服务名与默认监听端口（`21118`）均与原版 RustDesk 保持一致，**不可与原版 RustDesk 共存**。
+
 <p align="center">
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •
@@ -10,13 +12,13 @@
 
 ## 本项目（RustDeskTiny）与原版 RustDesk 的差异
 
-本仓库是 RustDesk 的定制分支（产品分支 `rustdesk-tiny`，上游基线 `978e2e28b`），**只支持 IP 地址直连** 的远程桌面能力。与原版的主要差异：
+本仓库是 RustDesk 的本地化定制分支（产品分支 `rustdesk-tiny`，上游基线 `978e2e28b`），**仅提供 IP 地址直连** 的远程桌面能力。与原版的主要差异：
 
 - **仅支持 IP:端口直连**：只接受显式的数字 IPv4/IPv6 地址加非零端口；**屏蔽了一切与 RustDesk 官方服务器或自建服务器的通信**——不注册会合/中继服务器、不使用 RustDesk ID、无 NAT 探测、延迟探测、账号同步和软件自动更新，空闲时不会向任何 RustDesk 服务器发送信息。两台设备之间的连接数据也不经过任何第三方服务器。
-- **直连监听端口改为 21121**（`RENDEZVOUS_PORT = 21119`，直连端口 = `RENDEZVOUS_PORT + 2`），避免与原版 RustDesk 占用的 21116–21119 冲突，两者可共存。可在设置中自定义直连端口。
+- **与原版共用路径、包名和端口（不可共存）**：包名、安装路径、系统服务名及默认直连端口（`21118`，可在设置中自定义）均与原版 RustDesk 保持一致，请勿在同一台设备上同时安装原版 RustDesk 与本版本。
 - **稳定的一次性密码**：仅通过显式刷新或修改密码长度才会变化，会话结束/认证失败不再自动轮换。
 - **界面精简**：隐藏本机 ID 与网络状态，移除地址发现、自动补全、账号/服务器类设置。
-- **独立产品身份**：独立的 `rustdesk-tiny` Cargo feature、安装包与服务生命周期（含静默安装/升级），采集、输入、会话等核心实现仍与上游共享。
+- **桌面端多平台构建**：通过 `rustdesk-tiny` Cargo feature 与上游一致的 Flutter 桌面端 GitHub Actions 流水线构建 Windows（x86_64/arm64）、macOS（x86_64/arm64）与 Linux（x86_64/arm64、DRM、AppImage、Flatpak）安装包，采集、输入、会话等核心实现完全与上游共享。
 
 完整的逐文件改动清单与维护规则见 [UPSTREAM.md](UPSTREAM.md)。
 

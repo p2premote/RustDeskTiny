@@ -1,9 +1,9 @@
 [Desktop Entry]
-Name=RustDeskTiny
+Name=RustDesk
 GenericName=Remote Desktop
 Comment=Remote Desktop
-Exec=rustdesktiny %u
-Icon=rustdesktiny
+Exec=rustdesk %u
+Icon=rustdesk
 Terminal=false
 Type=Application
 StartupNotify=true
@@ -16,4 +16,4 @@ X-Desktop-File-Install-Version=0.23
 
 [Desktop Action new-window]
 Name=Open a New Window
-Exec=rustdesktiny %u
+Exec=rustdesk %u

@@ -1,10 +1,10 @@
 [Desktop Entry]
-Name=RustDeskTiny
+Name=RustDesk
 NoDisplay=true
 MimeType=x-scheme-handler/rustdesk;
-TryExec=rustdesktiny
-Exec=rustdesktiny %u
-Icon=rustdesktiny
+TryExec=rustdesk
+Exec=rustdesk %u
+Icon=rustdesk
 Terminal=false
 Type=Application
 StartupNotify=false

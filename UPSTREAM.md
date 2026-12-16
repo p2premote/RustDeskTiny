@@ -11,11 +11,7 @@ Tiny-specific source file is added, removed, or changes responsibility.
 - License: AGPL-3.0, following upstream RustDesk (`LICENCE` file).
 - Full inventory command: `git diff --name-status 978e2e28b..HEAD`.
 - Per-file comparison command: `git diff 978e2e28b..HEAD -- <path>`.
-- `libs/hbb_common` baseline revision: `29cf7cbe4d38ce36020749f713fb066299f02431`.
-- `libs/hbb_common` Tiny revision: `37f609194804ca01fbe6ac237e70a9e4d07730a3`.
-- `libs/hbb_common` is consumed from the Tiny fork
-  `https://github.com/tan00/hbb_common` (single Tiny commit on top of the
-  baseline above); the upstream remote is `https://github.com/rustdesk/hbb_common`.
+- `libs/hbb_common` baseline revision: `29cf7cbe4d38ce36020749f713fb066299f02431` (tracks upstream `https://github.com/rustdesk/hbb_common` directly with no local fork).
 
 Tiny changes should remain behind the `rustdesk-tiny` Cargo feature wherever
 the file is also used by a normal RustDesk build. Keep capture, input, session,
@@ -60,7 +56,7 @@ multi-connection help, and hides account/network/server/proxy settings.
 | --- | --- |
 | `Cargo.toml` | Declares the `rustdesk-tiny` Cargo feature. |
 | `src/lib.rs` | Exposes the Tiny product module when the feature is enabled. |
-| `src/tiny.rs` | Central Tiny policy and command implementation: branding/hard settings, stable persisted one-time password, direct IP access enabled by default with an editable port, strict address parsing, direct-only CLI validation, Windows service commands and associated unit tests. It does not expose an externally managed listener command. |
+| `src/tiny.rs` | Central Tiny policy and command implementation: hard/builtin settings (keeping upstream `APP_NAME`, paths, package names and default port `21118`), stable persisted one-time password, direct IP access enabled by default with an editable port, strict address parsing, direct-only CLI validation, Windows service commands and associated unit tests. It does not expose an externally managed listener command. |
 | `src/core_main.rs` | Initializes Tiny before platform bootstrap; consumes Tiny address and service commands; implements validated `--silent-install`, `--silent-update` and optional `--install-dir`; returns reliable process exit codes; contains silent-install argument tests. |
 | `src/client.rs` | Rejects every Tiny outgoing target that is not a validated numeric `ip:port` before entering upstream connection negotiation. |
 | `src/rendezvous_mediator.rs` | Replaces the upstream rendezvous loop with the existing upstream `direct_server`, preserving upstream binding, retry, port-change and `stop-service` behavior without p2premote orchestration. |
@@ -74,7 +70,7 @@ multi-connection help, and hides account/network/server/proxy settings.
 | `libs/portable/src/main.rs` | Waits for silent install/update completion and propagates the embedded installer's exit code. |
 | `src/lang/cn.rs` | Adds the Tiny-specific Chinese desktop/password explanation. |
 | `src/lang/en.rs` | Adds the English fallback for the Tiny-specific desktop/password explanation. |
-| `libs/hbb_common` | Advances the upstream submodule pointer from `29cf7cbe4` to `37f609194`; Tiny does not carry local modifications inside the submodule. |
+| `libs/hbb_common` | Tracks upstream submodule revision `29cf7cbe4` directly without local modifications. |
 
 `libs/hbb_common` is pinned as an upstream submodule and must remain free of
 uncommitted Tiny-only changes. Direct-target enforcement belongs in
@@ -99,10 +95,11 @@ uncommitted Tiny-only changes. Direct-target enforcement belongs in
 | File | RustDeskTiny modification |
 | --- | --- |
 | `build.py` | Adds `--rustdesk-tiny` and forwards the Cargo feature. |
-| `.github/workflows/rustdesk-tiny.yml` | Builds and uploads Windows x86_64, Linux x86_64, macOS x86_64 and macOS arm64 Tiny artifacts using the upstream-pinned toolchains, Flutter patches, custom Windows engine and vcpkg setup. |
-| `scripts/build-windows-tiny.ps1` | Produces a renamed Windows application directory and standalone `RustDeskTiny-install.exe`; verifies toolchain inputs and installs the Python Brotli dependency only when absent. |
-| `scripts/build-linux-tiny.sh` | Thin Linux Tiny entrypoint over upstream `build.py`; verifies and renames the generated Debian package. |
-| `scripts/build-macos-tiny.sh` | Thin native-architecture macOS Tiny entrypoint over upstream `build.py`; verifies the app and embedded service, then applies Tiny bundle identity. |
+| `.github/workflows/rustdesk-tiny.yml` | Entrypoint workflow triggering `.github/workflows/flutter-build.yml` on `master` pushes, version tags and manual dispatch. |
+| `.github/workflows/flutter-build.yml` | Builds and uploads Flutter desktop releases across upstream desktop targets (Windows x86_64/arm64, macOS x86_64/arm64, Linux x86_64/arm64 deb/rpm/zst, Linux DRM, AppImage, Flatpak) with `--rustdesk-tiny` while keeping upstream package names and paths. |
+| `scripts/build-windows-tiny.ps1` | Local Windows Flutter Tiny entrypoint over upstream `build.py` and `libs/portable`, keeping upstream `rustdesk.exe` naming. |
+| `scripts/build-linux-tiny.sh` | Thin Linux Tiny entrypoint over upstream `build.py`, keeping upstream `rustdesk-*.deb` naming. |
+| `scripts/build-macos-tiny.sh` | Thin native-architecture macOS Tiny entrypoint over upstream `build.py`, keeping upstream `RustDesk.app` bundle identity. |
 
 `flutter/pubspec.lock` may change when Flutter resolves dependencies. Treat it
 as generated dependency state, not as Tiny product logic, and review it

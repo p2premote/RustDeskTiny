@@ -10,7 +10,7 @@ if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
     $OutputRoot = Join-Path $projectRoot 'dist\windows-x64-release'
 }
 if ([string]::IsNullOrWhiteSpace($InstallerOutput)) {
-    $InstallerOutput = Join-Path $projectRoot 'dist\RustDeskTiny-install.exe'
+    $InstallerOutput = Join-Path $projectRoot 'dist\rustdesk-install.exe'
 }
 $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
 $InstallerOutput = [IO.Path]::GetFullPath($InstallerOutput)
@@ -82,9 +82,9 @@ $sourceExe = @('rustdesk.exe', 'RustDesk.exe') |
 if (-not $sourceExe) {
     throw 'RustDesk executable was not produced'
 }
-$tinyExe = Join-Path $OutputRoot 'RustDeskTiny.exe'
-if ($sourceExe -ne $tinyExe) {
-    Move-Item -LiteralPath $sourceExe -Destination $tinyExe -Force
+$targetExe = Join-Path $OutputRoot 'rustdesk.exe'
+if ($sourceExe -ne $targetExe) {
+    Move-Item -LiteralPath $sourceExe -Destination $targetExe -Force
 }
 Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENCE') -Destination $OutputRoot
 $portableDir = Join-Path $projectRoot 'libs\portable'
@@ -97,7 +97,7 @@ try {
             throw "Portable packer dependencies failed with exit code $LASTEXITCODE"
         }
     }
-    & $PythonPath '.\generate.py' -f $OutputRoot -o . -e $tinyExe
+    & $PythonPath '.\generate.py' -f $OutputRoot -o . -e $targetExe
     if ($LASTEXITCODE -ne 0) {
         throw "RustDesk portable packer failed with exit code $LASTEXITCODE"
     }

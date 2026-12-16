@@ -28,7 +28,6 @@ if [[ ${#packages[@]} -ne 1 ]]; then
 fi
 
 mkdir -p "$output"
-package_name=${packages[0]#rustdesk-}
-destination="$output/RustDeskTiny-$package_name"
+destination="$output/${packages[0]}"
 mv "${packages[0]}" "$destination"
 printf 'RustDeskTiny package: %s\n' "$destination"

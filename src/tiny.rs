@@ -17,7 +17,7 @@ const CONNECTION_COMMANDS: &[&str] = &[
 
 pub fn initialize() {
     std::env::set_var(DIRECT_ONLY_ENV, "1");
-    *config::APP_NAME.write().unwrap() = "RustDeskTiny".to_owned();
+    // Keep APP_NAME as default "RustDesk" so paths and service identity stay aligned with upstream.
     initialize_temporary_password();
     let mut hard = config::HARD_SETTINGS.write().unwrap();
     hard.insert("rustdesk-tiny".to_owned(), "Y".to_owned());
@@ -149,7 +149,7 @@ fn ensure_embedded_service() -> Result<(), String> {
         "start=",
         "demand",
         "DisplayName=",
-        "RustDeskTiny Service",
+        "RustDesk Service",
     ])?;
 
     run_sc(&["query", service_name.as_str()])
