@@ -6,12 +6,12 @@ Tiny-specific source file is added, removed, or changes responsibility.
 ## Upstream baseline and policy
 
 - Upstream repository: `https://github.com/rustdesk/rustdesk.git`
-- Upstream baseline: `978e2e28b9d3e12b0d3589604bb6f04f13afdeda`
+- Upstream baseline: `115f0e8cb0d0c595b3fe01877c38eae42922ce7b`
 - Product branch: `rustdesk-tiny`
 - License: AGPL-3.0, following upstream RustDesk (`LICENCE` file).
-- Full inventory command: `git diff --name-status 978e2e28b..HEAD`.
-- Per-file comparison command: `git diff 978e2e28b..HEAD -- <path>`.
-- `libs/hbb_common` baseline revision: `29cf7cbe4d38ce36020749f713fb066299f02431` (tracks upstream `https://github.com/rustdesk/hbb_common` directly with no local fork).
+- Full inventory command: `git diff --name-status 115f0e8cb..HEAD`.
+- Per-file comparison command: `git diff 115f0e8cb..HEAD -- <path>`.
+- `libs/hbb_common` baseline revision: `4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae` (tracks upstream `https://github.com/rustdesk/hbb_common` directly with no local fork).
 
 Tiny changes should remain behind the `rustdesk-tiny` Cargo feature wherever
 the file is also used by a normal RustDesk build. Keep capture, input, session,
@@ -70,7 +70,7 @@ multi-connection help, and hides account/network/server/proxy settings.
 | `libs/portable/src/main.rs` | Waits for silent install/update completion and propagates the embedded installer's exit code. |
 | `src/lang/cn.rs` | Adds the Tiny-specific Chinese desktop/password explanation. |
 | `src/lang/en.rs` | Adds the English fallback for the Tiny-specific desktop/password explanation. |
-| `libs/hbb_common` | Tracks upstream submodule revision `29cf7cbe4` directly without local modifications. |
+| `libs/hbb_common` | Tracks upstream submodule revision `4aa4ed265` directly without local modifications. |
 
 `libs/hbb_common` is pinned as an upstream submodule and must remain free of
 uncommitted Tiny-only changes. Direct-target enforcement belongs in
