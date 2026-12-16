@@ -18,6 +18,9 @@ class _Binding extends Fake implements RustdeskImpl {
   String getLocalFlutterOption({required String k, dynamic hint}) => '';
 
   @override
+  bool isCustomClient({dynamic hint}) => false;
+
+  @override
   bool isDisableAb({dynamic hint}) => false;
 
   @override

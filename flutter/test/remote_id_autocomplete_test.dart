@@ -11,6 +11,8 @@ import 'package:provider/provider.dart';
 
 class _OutgoingClient extends Fake implements RustdeskImpl {
   @override
+  bool isCustomClient({dynamic hint}) => false;
+  @override
   bool isOutgoingOnly({dynamic hint}) => true;
   @override
   bool isDisableAb({dynamic hint}) => true;
@@ -18,6 +20,8 @@ class _OutgoingClient extends Fake implements RustdeskImpl {
   bool isDisableGroupPanel({dynamic hint}) => true;
   @override
   bool mainIsOptionFixed({required String key, dynamic hint}) => false;
+  @override
+  String mainGetHardOption({required String key, dynamic hint}) => '';
   @override
   String mainGetLocalOption({required String key, dynamic hint}) => '';
   @override
